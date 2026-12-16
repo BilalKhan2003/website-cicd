@@ -2,9 +2,7 @@ pipeline {
     agent any
 
     environment {
-        // CHANGE: your Docker Hub username / repository name
-        IMAGE_NAME = 'YOUR_DOCKERHUB_USERNAME/my-apache2'
-        // Jenkins credentials ID (Username with password / token)
+        IMAGE_NAME = 'bilalkhan2003/my-apache2'
         REGISTRY_CREDS = 'dockerhub-creds'
         CONTAINER_NAME = 'my-apache2-live'
         HOST_PORT = '8090'
@@ -17,10 +15,7 @@ pipeline {
     }
 
     triggers {
-        // SCM polling about every 2 minutes (no public URL needed)
         pollSCM('H/2 * * * *')
-        // Instead of polling, use a GitHub webhook:
-        // githubPush()
     }
 
     stages {
@@ -31,15 +26,7 @@ pipeline {
             }
         }
 
-        // Quality gate: a failing test stops the pipeline here
         stage('Test') {
-            agent {
-                docker {
-                    image 'node:20-alpine'
-                    reuseNode true
-                    args '-e HOME=/tmp -e npm_config_cache=/tmp/.npm'
-                }
-            }
             steps {
                 sh 'npm install --no-audit --no-fund'
                 sh 'npm test'
@@ -86,7 +73,7 @@ pipeline {
                         -p $HOST_PORT:80 --restart unless-stopped \\
                         $IMAGE_NAME:latest
                     sleep 3
-                    curl -fsS http://localhost:$HOST_PORT | head -n 5
+                    curl -fsS http://host.docker.internal:$HOST_PORT | head -n 5
                     docker ps --filter name=$CONTAINER_NAME
                 '''
             }
