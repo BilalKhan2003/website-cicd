@@ -1,0 +1,21 @@
+{
+  "name": "lab-site",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "jest --ci"
+  },
+  "jest": {
+    "testEnvironment": "jsdom",
+    "reporters": [
+      "default",
+      ["jest-junit", {"outputDirectory": "reports",
+                      "outputName": "junit.xml"}]
+    ]
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0",
+    "jest-junit": "^16.0.0"
+  }
+}

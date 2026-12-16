@@ -1,0 +1,9 @@
+.git
+node_modules
+tests
+reports
+Jenkinsfile
+package.json
+package-lock.json
+Dockerfile
+.dockerignore
